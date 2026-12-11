@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-paper: #f6f1e7;
+  --color-card: #fffdf8;
+  --color-line: #e8dfcf;
+  --color-line-strong: #d8ccb6;
+  --color-ink: #2a2118;
+  --color-muted: #7a6c5d;
+  --color-faint: #a89a89;
+
+  --color-tomato: #e4572e;
+  --color-tomato-dark: #c4431e;
+  --color-tomato-soft: #fde6dc;
+  --color-mint: #1f8a70;
+  --color-mint-soft: #dcf2ea;
+  --color-mustard: #f2a93b;
+  --color-mustard-soft: #fdf0d8;
+  --color-bad: #c0392b;
+  --color-bad-soft: #fbe3e0;
+  --color-auto: #2f6feb;
+  --color-auto-soft: #e3ecfd;
+  --color-adapt: #7b5cd6;
+  --color-adapt-soft: #ece6fb;
+}
+
+:root {
+  color-scheme: light;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  box-shadow: 0 1px 0 rgba(42, 33, 24, 0.04), 0 6px 18px -12px rgba(42, 33, 24, 0.25);
+}
+
+input[type='number']::-webkit-inner-spin-button {
+  opacity: 0.4;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/* ── scene animations ───────────────────────────────────────── */
+@keyframes walk-left {
+  0% { left: -6%; }
+  38% { left: var(--door); }
+  68% { left: var(--door); }
+  100% { left: 106%; }
+}
+@keyframes walk-right {
+  0% { left: 106%; }
+  38% { left: var(--door); }
+  68% { left: var(--door); }
+  100% { left: -6%; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes bubble {
+  0%, 36% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+  42%, 66% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  74%, 100% { opacity: 0; transform: translate(-50%, -6px) scale(0.9); }
+}
+@keyframes coin {
+  0%, 40% { opacity: 0; transform: translate(-50%, 0); }
+  48% { opacity: 1; }
+  80% { opacity: 1; transform: translate(-50%, -34px); }
+  100% { opacity: 0; transform: translate(-50%, -44px); }
+}
+@keyframes truck-in {
+  from { transform: translateX(120%); }
+  to { transform: translateX(0); }
+}
+@keyframes rain {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(20px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(228, 87, 46, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(228, 87, 46, 0); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.walker {
+  position: absolute;
+  bottom: 9%;
+  width: 34px;
+  margin-left: -17px;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  pointer-events: none;
+}
+.walker .person {
+  animation: bob 0.45s ease-in-out infinite;
+}
+.walker .bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  white-space: nowrap;
+  animation: bubble var(--dur) linear forwards;
+}
+.walker .coin {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  white-space: nowrap;
+  animation: coin var(--dur) linear forwards;
+}
+.truck-in {
+  animation: truck-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pulse {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+.pop-in {
+  animation: pop-in 0.18s ease-out;
+}
+.rain-drop {
+  animation: rain 0.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walker .person, .pulse, .rain-drop { animation: none; }
+}
